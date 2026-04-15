@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+</head>
+<body>
+
+<h2>Đăng ký</h2>
+
+<form th:action="@{/auth/register}" th:object="${registerDto}" method="post">
+
+  <input type="text" th:field="*{username}" placeholder="Username"/>
+  <p style="color:red" th:errors="*{username}"></p>
+
+  <input type="password" th:field="*{password}" placeholder="Password"/>
+  <p style="color:red" th:errors="*{password}"></p>
+
+  <input type="password" th:field="*{confirmPassword}" placeholder="Confirm Password"/>
+  <p style="color:red" th:errors="*{confirmPassword}"></p>
+
+  <!-- lỗi cross-field -->
+  <p style="color:red" th:errors="*{global}"></p>
+
+  <button type="submit">Đăng ký</button>
+
+</form>
+
+</body>
+</html>
